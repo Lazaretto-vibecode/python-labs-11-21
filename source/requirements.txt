@@ -1,0 +1,10 @@
+SQLAlchemy>=2,<3
+pymongo>=4,<5
+redis>=5,<7
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+Flask>=3,<4
+Django>=5,<6
+aiogram>=3,<4
+pytest>=8,<9
+requests>=2,<3

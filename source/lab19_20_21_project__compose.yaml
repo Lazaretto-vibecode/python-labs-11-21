@@ -1,0 +1,21 @@
+services:
+  tasks:
+    build: .
+    volumes:
+      - tasks_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  gateway:
+    build: .
+    command: python gateway.py
+    environment:
+      SERVICE_URL: http://tasks:5000
+    ports: ["5001:5001"]
+    depends_on:
+      tasks:
+        condition: service_healthy
+volumes:
+  tasks_data:
